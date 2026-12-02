@@ -22,10 +22,13 @@ fn main() {
     println!("rotate");
     piece = rotate_positive(&piece);
     pretty_print_piece(&piece);
-
-
-    let abc: Pentomino<3, 3> = Pentomino::new(PentoType::T);
+    
 
     println!("I {:?}", PENTOMINO_I);
     pretty_print_piece(&PENTOMINO_I);
+
+    let iter = PentoType::iterator3x3();
+
+    let pentomino = Pentomino::new(PentoType::F);
+
 }

@@ -10,13 +10,13 @@ pub enum Piece {
 }
 
 #[derive(Debug, Clone)]
-pub struct Pentomino<const C: usize, const R: usize> {
+pub struct Pentomino {
     forms: Vec<Piece>,
     pento: PentoType,
     color: [f32; 4],
 }
 
-impl<const C: usize, const R: usize> Pentomino<C, R> {
+impl Pentomino {
     pub fn new(pento: PentoType) -> Self {
         Pentomino {
             forms: Self::create_forms(pento),
@@ -25,20 +25,25 @@ impl<const C: usize, const R: usize> Pentomino<C, R> {
         }
     }
 
-    fn create_forms(pento: PentoType) -> Vec<Piece> {
+    pub fn create_forms(pento: PentoType) -> Vec<Piece> {
         let mut hs = Vec::new();
 
         // Start from the base shape for `pento`
-        // match pento {
-        //     PentoType::P => hs.insert(Piece3x3(PENTOMINO_P)),
-        //     PentoType::T => hs.insert(Piece3x3(PENTOMINO_T)),
-        //     _ => hs.insert(Piece4x4(PENTOMINO_P)),
-        // }
-
-        hs.push(Piece3x3(rotate_positive(&PENTOMINO_T)));
-        hs.push(Piece3x3(rotate_positive(&PENTOMINO_T)));
-        hs.push(Piece3x3(rotate_positive(&PENTOMINO_T)));
-        hs.push(Piece3x3(rotate_positive(&PENTOMINO_T)));
+        match pento {
+            PentoType::F => hs.push(Piece3x3(PENTOMINO_F)),
+            PentoType::I => hs.push(Piece5x1(PENTOMINO_I)),
+            PentoType::L => hs.push(Piece4x4(PENTOMINO_L)),
+            PentoType::N => hs.push(Piece4x4(PENTOMINO_N)),
+            PentoType::P => hs.push(Piece3x3(PENTOMINO_P)),
+            PentoType::T => hs.push(Piece3x3(PENTOMINO_T)),
+            PentoType::U => hs.push(Piece3x3(PENTOMINO_U)),
+            PentoType::V => hs.push(Piece3x3(PENTOMINO_V)),
+            PentoType::W => hs.push(Piece3x3(PENTOMINO_W)),
+            PentoType::X => hs.push(Piece3x3(PENTOMINO_X)),
+            PentoType::Y => hs.push(Piece4x4(PENTOMINO_Y)),
+            PentoType::Z => hs.push(Piece3x3(PENTOMINO_Z)),
+            _ => hs.push(Piece3x3(PENTOMINO_P)),
+        }
 
         hs
     }

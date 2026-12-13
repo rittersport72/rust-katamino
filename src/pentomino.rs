@@ -1,6 +1,6 @@
-use crate::pentomino::Piece::{Piece3x3, Piece4x4, Piece5x1};
+use crate::pentomino::Piece::*;
+use crate::transpose::{reflect_horizontal, rotate_positive};
 use crate::types::*;
-
 
 #[derive(Debug, Clone, Eq, PartialEq, Hash)]
 pub enum Piece {
@@ -9,7 +9,7 @@ pub enum Piece {
     Piece5x1([[PentoType; 5]; 1]),
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct Pentomino {
     forms: Vec<Piece>,
     pento: PentoType,
@@ -25,27 +25,55 @@ impl Pentomino {
         }
     }
 
-    pub fn create_forms(pento: PentoType) -> Vec<Piece> {
-        let mut hs = Vec::new();
+    fn create_forms(pento: PentoType) -> Vec<Piece> {
+        let mut vec = Vec::new();
 
-        // Start from the base shape for `pento`
+        // Add and all forms
         match pento {
-            PentoType::F => hs.push(Piece3x3(PENTOMINO_F)),
-            PentoType::I => hs.push(Piece5x1(PENTOMINO_I)),
-            PentoType::L => hs.push(Piece4x4(PENTOMINO_L)),
-            PentoType::N => hs.push(Piece4x4(PENTOMINO_N)),
-            PentoType::P => hs.push(Piece3x3(PENTOMINO_P)),
-            PentoType::T => hs.push(Piece3x3(PENTOMINO_T)),
-            PentoType::U => hs.push(Piece3x3(PENTOMINO_U)),
-            PentoType::V => hs.push(Piece3x3(PENTOMINO_V)),
-            PentoType::W => hs.push(Piece3x3(PENTOMINO_W)),
-            PentoType::X => hs.push(Piece3x3(PENTOMINO_X)),
-            PentoType::Y => hs.push(Piece4x4(PENTOMINO_Y)),
-            PentoType::Z => hs.push(Piece3x3(PENTOMINO_Z)),
-            _ => hs.push(Piece3x3(PENTOMINO_P)),
+            PentoType::F => Self::add_rotations(&mut vec, PENTOMINO_F, Piece3x3),
+            PentoType::I => vec.push(Piece5x1(PENTOMINO_I)),
+            PentoType::L => Self::add_rotations(&mut vec, PENTOMINO_L, Piece4x4),
+            PentoType::N => Self::add_rotations(&mut vec, PENTOMINO_N, Piece4x4),
+            PentoType::P => Self::add_rotations(&mut vec, PENTOMINO_P, Piece3x3),
+            PentoType::T => Self::add_rotations(&mut vec, PENTOMINO_T, Piece3x3),
+            PentoType::U => Self::add_rotations(&mut vec, PENTOMINO_U, Piece3x3),
+            PentoType::V => Self::add_rotations(&mut vec, PENTOMINO_V, Piece3x3),
+            PentoType::W => Self::add_rotations(&mut vec, PENTOMINO_W, Piece3x3),
+            PentoType::X => Self::add_rotations(&mut vec, PENTOMINO_X, Piece3x3),
+            PentoType::Y => Self::add_rotations(&mut vec, PENTOMINO_Y, Piece4x4),
+            PentoType::Z => Self::add_rotations(&mut vec, PENTOMINO_Z, Piece3x3),
+            PentoType::E => (),
         }
 
-        hs
+        vec
+    }
+    fn add_rotations<const N: usize>(
+        vec: &mut Vec<Piece>,
+        base: [[PentoType; N]; N],
+        wrap: fn([[PentoType; N]; N]) -> Piece,
+    ) {
+        let mut current = base;
+
+        // front side
+        for _ in 0..4 {
+            let form = wrap(current);
+            if !vec.contains(&form) {
+                vec.push(form);
+            }
+            current = rotate_positive(&current);
+        }
+
+        // flip side
+        current = reflect_horizontal(&base);
+
+        // back side
+        for _ in 0..4 {
+            let form = wrap(current);
+            if !vec.contains(&form) {
+                vec.push(form);
+            }
+            current = rotate_positive(&current);
+        }
     }
 
     fn create_color(pento: PentoType) -> [f32; 4] {
@@ -55,7 +83,42 @@ impl Pentomino {
             PentoType::F | PentoType::Z => DARK_BROWN_COLOR,
             PentoType::L | PentoType::P => RED_BROWN_COLOR,
             PentoType::T | PentoType::U => OCHRE_COLOR,
-            _ => GREY_COLOR,
+            PentoType::I | PentoType::X => WHITE_COLOR,
+            PentoType::E => GREY_COLOR,
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn check_rotations_x() {
+        let mut vec = Vec::new();
+        Pentomino::add_rotations(&mut vec, PENTOMINO_X, Piece3x3);
+
+        assert_eq!(vec.len(), 1);
+        assert_eq!(*vec.get(0).unwrap(), Piece3x3(PENTOMINO_X));
+    }
+
+    #[test]
+    fn check_rotations_t() {
+        let mut vec = Vec::new();
+        Pentomino::add_rotations(&mut vec, PENTOMINO_T, Piece3x3);
+
+        assert_eq!(vec.len(), 4);
+        // TODO
+        //assert_eq!(*vec.get(0).unwrap(), Piece3x3(rotate_positive(&PENTOMINO_T)));
+    }
+
+    #[test]
+    fn check_rotations_p() {
+        let mut vec = Vec::new();
+        Pentomino::add_rotations(&mut vec, PENTOMINO_P, Piece3x3);
+
+        assert_eq!(vec.len(), 8);
+        // TODO
+        //assert_eq!(*vec.get(0).unwrap(), Piece3x3(rotate_positive(&PENTOMINO_P)));
     }
 }

@@ -91,3 +91,31 @@ pub const BROWN_COLOR: [f32; 4] = [0.55, 0.29, 0.29, 1.0];
 pub const DARK_BROWN_COLOR: [f32; 4] = [0.34, 0.14, 0.14, 1.0];
 pub const RED_BROWN_COLOR: [f32; 4] = [0.52, 0.24, 0.07, 1.0];
 pub const OCHRE_COLOR: [f32; 4] = [0.77, 0.61, 0.03, 1.0];
+pub const WHITE_COLOR: [f32; 4] = [0.9, 0.9, 0.9, 1.0];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn check_iterator3x3() {
+        let mut iter = PentoType::iterator3x3();
+
+        let element = iter.next().unwrap();
+        assert_eq!(*element, F);
+
+        let element = iter.next().unwrap();
+        assert_eq!(*element, P);
+    }
+
+    #[test]
+    fn check_iterator4x4() {
+        let mut iter = PentoType::iterator4x4();
+
+        let element = iter.next().unwrap();
+        assert_eq!(*element, L);
+
+        let element = iter.next().unwrap();
+        assert_eq!(*element, N);
+    }
+}

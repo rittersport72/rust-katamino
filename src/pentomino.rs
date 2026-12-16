@@ -108,8 +108,12 @@ mod tests {
         Pentomino::add_rotations(&mut vec, PENTOMINO_T, Piece3x3);
 
         assert_eq!(vec.len(), 4);
-        // TODO
-        //assert_eq!(*vec.get(0).unwrap(), Piece3x3(rotate_positive(&PENTOMINO_T)));
+
+        let mut expected = PENTOMINO_T;
+        for piece in &vec {
+            assert_eq!(*piece, Piece3x3(expected));
+            expected = rotate_positive(&expected);
+        }
     }
 
     #[test]
@@ -118,7 +122,17 @@ mod tests {
         Pentomino::add_rotations(&mut vec, PENTOMINO_P, Piece3x3);
 
         assert_eq!(vec.len(), 8);
-        // TODO
-        //assert_eq!(*vec.get(0).unwrap(), Piece3x3(rotate_positive(&PENTOMINO_P)));
+
+        let mut expected = PENTOMINO_P;
+        for piece in vec.iter().take(4) {
+            assert_eq!(*piece, Piece3x3(expected));
+            expected = rotate_positive(&expected);
+        }
+
+        let mut expected = reflect_horizontal(&PENTOMINO_P);
+        for piece in vec.iter().skip(4) {
+            assert_eq!(*piece, Piece3x3(expected));
+            expected = rotate_positive(&expected);
+        }
     }
 }

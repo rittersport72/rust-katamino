@@ -69,6 +69,13 @@ impl Display for PentoType {
     }
 }
 
+#[derive(Debug, Clone, Eq, PartialEq, Hash)]
+pub enum Piece {
+    Piece3x3([[PentoType; 3]; 3]),
+    Piece4x4([[PentoType; 4]; 4]),
+    Piece5x1([[PentoType; 5]; 1]),
+}
+
 pub const PENTOMINO_F: [[PentoType; 3]; 3] = [[E, F, F], [F, F, E], [E, F, E]];
 pub const PENTOMINO_I: [[PentoType; 5]; 1] = [[I, I, I, I, I]];
 pub const PENTOMINO_L: [[PentoType; 4]; 4] =

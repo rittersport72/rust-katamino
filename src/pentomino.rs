@@ -1,13 +1,6 @@
-use crate::pentomino::Piece::*;
 use crate::transpose::{reflect_horizontal, rotate_positive};
+use crate::types::Piece::{Piece3x3, Piece4x4, Piece5x1};
 use crate::types::*;
-
-#[derive(Debug, Clone, Eq, PartialEq, Hash)]
-pub enum Piece {
-    Piece3x3([[PentoType; 3]; 3]),
-    Piece4x4([[PentoType; 4]; 4]),
-    Piece5x1([[PentoType; 5]; 1]),
-}
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Pentomino {

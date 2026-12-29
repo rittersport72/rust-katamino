@@ -69,7 +69,7 @@ impl Pentomino {
         }
     }
 
-    fn create_color(pento: PentoType) -> [f32; 4] {
+    pub fn create_color(pento: PentoType) -> [f32; 4] {
         match pento {
             PentoType::N | PentoType::Y => DARK_GREY_COLOR,
             PentoType::V | PentoType::W => BROWN_COLOR,

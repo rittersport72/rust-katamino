@@ -11,25 +11,7 @@ use piston::input::{Button, MouseButton, RenderEvent, UpdateEvent};
 use piston::window::WindowSettings;
 use piston::{MouseScrollEvent, PressEvent, ReleaseEvent};
 
-use crate::pentomino::Pentomino;
-use crate::types::*;
-
 fn main() {
-    let mut vec = Vec::new();
-
-    for element in PentoType::iterator3x3() {
-        let pentomino = Pentomino::new(*element);
-        vec.push(pentomino);
-    }
-
-    for element in PentoType::iterator4x4() {
-        let pentomino = Pentomino::new(*element);
-        vec.push(pentomino);
-    }
-
-    let pentomino = Pentomino::new(PentoType::T);
-    vec.push(pentomino);
-
     // Change this to OpenGL::V2_1 if not working.
     let opengl = OpenGL::V3_2;
 

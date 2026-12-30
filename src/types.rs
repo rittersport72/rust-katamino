@@ -20,32 +20,9 @@ pub enum PentoType {
 }
 
 impl PentoType {
-    pub fn iterator3x3() -> Iter<'static, PentoType> {
-        static PENTO: [PentoType; 8] = [F, P, T, U, V, W, X, Z];
+    pub fn iterator() -> Iter<'static, PentoType> {
+        static PENTO: [PentoType; 12] = [F, I, L, N, P, T, U, V, W, X, Y, Z];
         PENTO.iter()
-    }
-
-    pub fn iterator4x4() -> Iter<'static, PentoType> {
-        static PENTO: [PentoType; 3] = [L, N, Y];
-        PENTO.iter()
-    }
-
-    pub fn is_pento3x3(pento: PentoType) -> bool {
-        for p in PentoType::iterator3x3() {
-            if *p == pento {
-                return true;
-            }
-        }
-        false
-    }
-
-    pub fn is_pento4x4(pento: PentoType) -> bool {
-        for p in PentoType::iterator4x4() {
-            if *p == pento {
-                return true;
-            }
-        }
-        false
     }
 }
 
@@ -98,31 +75,23 @@ pub const BROWN_COLOR: [f32; 4] = [0.55, 0.29, 0.29, 1.0];
 pub const DARK_BROWN_COLOR: [f32; 4] = [0.34, 0.14, 0.14, 1.0];
 pub const RED_BROWN_COLOR: [f32; 4] = [0.52, 0.24, 0.07, 1.0];
 pub const OCHRE_COLOR: [f32; 4] = [0.77, 0.61, 0.03, 1.0];
-pub const WHITE_COLOR: [f32; 4] = [0.9, 0.9, 0.9, 1.0];
+pub const BLACK_COLOR: [f32; 4] = [0.2, 0.2, 0.2, 1.0];
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
-    fn check_iterator3x3() {
-        let mut iter = PentoType::iterator3x3();
+    fn check_iterator() {
+        let mut iter = PentoType::iterator();
 
         let element = iter.next().unwrap();
         assert_eq!(*element, F);
 
         let element = iter.next().unwrap();
-        assert_eq!(*element, P);
-    }
-
-    #[test]
-    fn check_iterator4x4() {
-        let mut iter = PentoType::iterator4x4();
+        assert_eq!(*element, I);
 
         let element = iter.next().unwrap();
         assert_eq!(*element, L);
-
-        let element = iter.next().unwrap();
-        assert_eq!(*element, N);
     }
 }

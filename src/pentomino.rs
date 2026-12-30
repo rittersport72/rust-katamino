@@ -76,7 +76,7 @@ impl Pentomino {
             PentoType::F | PentoType::Z => DARK_BROWN_COLOR,
             PentoType::L | PentoType::P => RED_BROWN_COLOR,
             PentoType::T | PentoType::U => OCHRE_COLOR,
-            PentoType::I | PentoType::X => WHITE_COLOR,
+            PentoType::I | PentoType::X => BLACK_COLOR,
             PentoType::E => GREY_COLOR,
         }
     }

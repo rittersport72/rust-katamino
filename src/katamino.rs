@@ -26,25 +26,17 @@ impl Application {
             deck: Vec::new(),
         };
 
-        for element in PentoType::iterator3x3() {
+        for element in PentoType::iterator() {
             let pentomino = Pentomino::new(*element);
             app.deck.push(pentomino);
         }
-
-        for element in PentoType::iterator4x4() {
-            let pentomino = Pentomino::new(*element);
-            app.deck.push(pentomino);
-        }
-
-        let pentomino = Pentomino::new(PentoType::T);
-        app.deck.push(pentomino);
         app
     }
 
     pub fn render(&mut self, args: &RenderArgs) {
         self.gl.draw(args.viewport(), |c, gl| {
             // Clear the screen.
-            //clear(BACKGROUND_COLOR, gl);
+            clear(BACKGROUND_COLOR, gl);
 
             // Iterate grid
             for y in 0..GRID_Y_COUNT as usize {

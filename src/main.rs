@@ -7,9 +7,9 @@ use glutin_window::GlutinWindow as Window;
 use opengl_graphics::OpenGL;
 use piston::event_loop::{EventSettings, Events};
 use piston::input::mouse::MouseCursorEvent;
-use piston::input::{Button, MouseButton, RenderEvent, UpdateEvent};
+use piston::input::{RenderEvent, UpdateEvent};
 use piston::window::WindowSettings;
-use piston::{MouseScrollEvent, PressEvent, ReleaseEvent};
+use piston::{MouseScrollEvent, PressEvent};
 
 fn main() {
     // Change this to OpenGL::V2_1 if not working.
@@ -40,26 +40,13 @@ fn main() {
             app.update(&args);
         }
         if e.press_args().is_some() {
-            match e.press_args().unwrap() {
-                Button::Mouse(MouseButton::Left) => println!("left pressed"),
-                Button::Mouse(MouseButton::Middle) => println!("middle pressed"),
-                Button::Mouse(MouseButton::Right) => println!("right pressed"),
-                _ => (),
-            }
-        }
-        if e.release_args().is_some() {
-            match e.release_args().unwrap() {
-                Button::Mouse(MouseButton::Left) => println!("left released"),
-                Button::Mouse(MouseButton::Middle) => println!("middle released"),
-                Button::Mouse(MouseButton::Right) => println!("right released"),
-                _ => (),
-            }
+            app.mouse_pressed(e.press_args().unwrap());
         }
         if let Some(scroll) = e.mouse_scroll_args() {
-            println!("scrolled: {:?}", scroll);
+            app.mouse_scrolled(scroll);
         }
         if let Some(position) = e.mouse_cursor_args() {
-            println!("pos: {:?}", position);
+            app.mouse_moved(position);
         }
     }
 }

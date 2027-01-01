@@ -6,7 +6,6 @@ use crate::types::*;
 pub struct Pentomino {
     forms: Vec<Piece>,
     pento: PentoType,
-    color: [f32; 4],
 }
 
 impl Pentomino {
@@ -14,7 +13,6 @@ impl Pentomino {
         Pentomino {
             forms: Self::create_forms(pento),
             pento,
-            color: Self::create_color(pento),
         }
     }
 
@@ -76,8 +74,8 @@ impl Pentomino {
             PentoType::F | PentoType::Z => DARK_BROWN_COLOR,
             PentoType::L | PentoType::P => RED_BROWN_COLOR,
             PentoType::T | PentoType::U => OCHRE_COLOR,
-            PentoType::I | PentoType::X => BLACK_COLOR,
-            PentoType::E => GREY_COLOR,
+            PentoType::I | PentoType::X => GREY_COLOR,
+            PentoType::E => BLACK_COLOR,
         }
     }
 }

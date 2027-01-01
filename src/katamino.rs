@@ -3,6 +3,7 @@ use crate::types::PentoType;
 use graphics::{clear, rectangle};
 use opengl_graphics::{GlGraphics, OpenGL};
 use piston::input::{RenderArgs, UpdateArgs};
+use piston::{Button, MouseButton};
 
 // Window dimensions
 pub const CELL_SIZE: u32 = 60;
@@ -15,6 +16,8 @@ pub struct Application {
     gl: GlGraphics,
     grid: [[PentoType; GRID_X_COUNT as usize]; GRID_Y_COUNT as usize],
     deck: Vec<Pentomino>,
+    mouse_posit: Option<[usize; 2]>, // as grid cell
+    selected: Option<Pentomino>,     // TODO make it &
 }
 
 impl Application {
@@ -22,8 +25,10 @@ impl Application {
         let opengl = OpenGL::V3_2;
         let mut app = Application {
             gl: GlGraphics::new(opengl),
-            grid: [[PentoType::X; GRID_X_COUNT as usize]; GRID_Y_COUNT as usize],
+            grid: [[PentoType::E; GRID_X_COUNT as usize]; GRID_Y_COUNT as usize],
             deck: Vec::new(),
+            mouse_posit: None,
+            selected: None,
         };
 
         for element in PentoType::iterator() {
@@ -61,5 +66,40 @@ impl Application {
         self.grid[1][5] = PentoType::P;
         self.grid[2][8] = PentoType::T;
         self.grid[3][10] = PentoType::Z;
+    }
+
+    pub fn mouse_pressed(&mut self, button: Button) {
+        match button {
+            Button::Mouse(MouseButton::Left) => println!("left pressed"),
+            Button::Mouse(MouseButton::Middle) => println!("middle pressed"),
+            Button::Mouse(MouseButton::Right) => println!("right pressed"),
+            _ => (),
+        }
+    }
+    pub fn mouse_scrolled(&mut self, scroll: [f64; 2]) {
+        println!("scrolled: {:?}", scroll);
+
+        // TODO make it &
+        let pentomino = self.deck.get(0);
+        if pentomino.is_some() {
+            let pent = pentomino.unwrap();
+            self.selected = Some(pent.clone());
+        }
+    }
+
+    pub fn mouse_moved(&mut self, position: [f64; 2]) {
+        let mut x = (position[0] / CELL_SIZE as f64).floor() as u32;
+        let mut y = (position[1] / CELL_SIZE as f64).floor() as u32;
+
+        // Check bounds
+        if x >= GRID_X_COUNT {
+            x = GRID_X_COUNT - 1;
+        }
+        if y >= GRID_Y_COUNT {
+            y = GRID_Y_COUNT - 1;
+        }
+
+        self.mouse_posit = Some([x as usize, y as usize]);
+        println!("mouse moved x{} y{}", x, y);
     }
 }
